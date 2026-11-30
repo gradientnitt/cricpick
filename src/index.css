@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Compositor-only smooth motion system (transform & opacity) */
+@keyframes cpPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cpCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cpPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cpIconPop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.cp-page-enter {
+  animation: cpPageEnter 220ms var(--ease-smooth) both;
+}
+
+.cp-card-enter {
+  animation: cpCardEnter 240ms var(--ease-smooth) both;
+  animation-delay: calc(var(--stagger-i, 0) * 28ms);
+}
+
+.cp-panel-enter {
+  animation: cpPanelEnter 180ms var(--ease-smooth) both;
+}
+
+.cp-icon-pop {
+  animation: cpIconPop 200ms var(--ease-smooth) both;
+}
+
+.cp-card-interactive {
+  transition:
+    transform 180ms var(--ease-smooth),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cp-card-interactive:hover {
+  transform: translateY(-1px);
+}
+
+.cp-card-interactive:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.cp-btn {
+  transition:
+    transform 150ms var(--ease-smooth),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.cp-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cp-bar-smooth {
+  transition:
+    transform 320ms var(--ease-smooth),
+    width 320ms var(--ease-smooth),
+    background-color 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cp-page-enter,
+  .cp-card-enter,
+  .cp-panel-enter,
+  .cp-icon-pop {
+    animation: none !important;
+  }
+
+  .cp-card-interactive,
+  .cp-btn,
+  .cp-bar-smooth,
+  body {
+    transition: none !important;
+  }
+
+  .cp-card-interactive:hover,
+  .cp-card-interactive:active,
+  .cp-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+}

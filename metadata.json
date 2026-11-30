@@ -1,0 +1,6 @@
+{
+  "name": "CricPick",
+  "description": "Cricket player analysis, match conditions, and dream-team helper for fans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
